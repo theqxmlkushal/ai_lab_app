@@ -10,18 +10,18 @@ Each generated file contains only:
   * a tiny main() that runs just that problem.
 
 Run from anywhere:
-    python ai-lab-web/scripts/split_solutions.py
+    python scripts/split_solutions.py
 """
 
 from pathlib import Path
 import json
 import re
 
-ROOT = Path(__file__).resolve().parents[2]          # F:\AI_Lab
+ROOT = Path(__file__).resolve().parents[1]          # repository root
 SRC = ROOT / "q_ans.cpp"
 PDF_TEXT = Path(__file__).resolve().parent / "problem_statements.txt"
 OUT_DIR = ROOT / "solutions"
-SITE = ROOT / "ai-lab-web"
+SITE = ROOT
 
 # ---------------------------------------------------------------- line blocks
 # (start, end) are inclusive, 1-based line numbers in q_ans.cpp.

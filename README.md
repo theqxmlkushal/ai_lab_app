@@ -5,40 +5,56 @@ A minimal static web app for the 62 AI lab practice problems.
 Enter a question number (1–62) and the matching standalone C++ solution is
 shown on the page and copied to the clipboard.
 
-**Live app:** deploy `ai-lab-web/` to Vercel (see below).
+The site lives at the **repository root**, so Vercel needs no Root Directory
+setting and no build step.
 
 ## Repository layout
 
 ```
 .
+├── index.html                web app entry point
+├── style.css
+├── app.js
+├── solutions.js              question titles, statements, and code
+├── vercel.json
 ├── q_ans.cpp                 original all-in-one lab source
 ├── solutions/
 │   ├── README.md             index of all 62 questions
 │   └── q01.cpp … q62.cpp     standalone, compile-ready solutions
-└── ai-lab-web/               static app — deploy this folder
-    ├── index.html
-    ├── style.css
-    ├── app.js
-    ├── solutions.js          question titles, statements, and code
-    ├── vercel.json
-    └── scripts/              optional splitter + problem statements
+└── scripts/                  optional splitter + problem statements
 ```
+
+`scripts/`, `solutions/`, `q_ans.cpp`, and `README.md` are excluded from the
+Vercel deployment with `.vercelignore`; the deployed app only needs the five
+frontend files above.
 
 ## Deploy to Vercel
 
-The app is fully static. No build step or environment variables are needed.
+The app is fully static. No build command, output directory, or environment
+variables are needed.
+
+### From GitHub
+
+1. Import this repository on <https://vercel.com/new>.
+2. Leave **Root Directory** empty (the repository root).
+3. Use framework preset **Other**.
+4. Deploy.
+
+> If the project was created earlier with `ai-lab-web` as its Root Directory,
+> open **Project Settings → General → Root Directory** and clear it before
+> redeploying.
+
+### From the CLI
 
 ```powershell
-cd ai-lab-web
+cd F:\AI_Lab
 npx vercel --prod
 ```
-
-Or drag the `ai-lab-web` folder onto <https://vercel.com/new>.
 
 ## Run locally
 
 ```powershell
-cd ai-lab-web
+cd F:\AI_Lab
 python -m http.server 4173
 ```
 
@@ -58,11 +74,11 @@ its own `main()`. All 62 files were compiled and executed as a smoke test.
 ## Regenerate the split files
 
 ```powershell
-python ai-lab-web\scripts\split_solutions.py
+python scripts\split_solutions.py
 ```
 
 This rewrites `solutions/q01.cpp` … `solutions/q62.cpp`,
-`solutions/README.md`, and `ai-lab-web/solutions.js`.
+`solutions/README.md`, and `solutions.js`.
 
 ## Theme
 
