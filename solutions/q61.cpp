@@ -58,6 +58,17 @@ int pickWeighted(vector<double>& w) {
     return w.size() - 1;
 }
 
+vector<string> V(string a = "", string b = "", string c = "", string d = "", string e = "", string f = "") {
+    vector<string> v;
+    if (a != "") v.push_back(a);
+    if (b != "") v.push_back(b);
+    if (c != "") v.push_back(c);
+    if (d != "") v.push_back(d);
+    if (e != "") v.push_back(e);
+    if (f != "") v.push_back(f);
+    return v;
+}
+
 int TTFAC[5] = {0, 1, 0, 2, 1}, TTGRP[5] = {1, 1, 2, 2, 3};          // problem 62
 
 string TTN[5] = {"AI", "CN", "DBMS", "OS", "ML"};

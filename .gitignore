@@ -1,0 +1,16 @@
+# dependencies / builds
+node_modules/
+.vercel/
+*.exe
+*.o
+*.obj
+*.out
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# local logs
+*.log

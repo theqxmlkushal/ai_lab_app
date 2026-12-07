@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0e13">
+  <title>AI Lab · C++ Solutions</title>
+  <meta name="description" content="Enter an AI lab question number (1–62) and get the standalone C++ solution, copied to your clipboard.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> AI Lab · C++ solutions</p>
+      <h1>Find the answer.<br><span class="accent">Copy the code.</span></h1>
+      <p class="sub">Type a question number from <strong>1&ndash;62</strong>. The standalone solution is copied to your clipboard instantly.</p>
+    </header>
+
+    <form id="lookup" class="lookup" novalidate>
+      <label for="q">Question number</label>
+      <div class="row">
+        <div class="input-wrap">
+          <span class="prefix" aria-hidden="true">Q</span>
+          <input id="q" name="q" type="number" min="1" max="62" step="1"
+                 inputmode="numeric" placeholder="1 – 62" autocomplete="off"
+                 aria-describedby="status" required>
+        </div>
+        <button class="primary" type="submit">
+          Get code <span class="key" aria-hidden="true">↵</span>
+        </button>
+      </div>
+    </form>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <section id="result" class="result" aria-labelledby="title" hidden>
+      <div class="result-head">
+        <div class="result-title">
+          <span id="badge" class="badge">Q01</span>
+          <h2 id="title"></h2>
+        </div>
+        <button id="copy" class="copy" type="button">Copy code</button>
+      </div>
+
+      <details class="statement">
+        <summary>Problem statement</summary>
+        <div id="statement" class="statement-body"></div>
+      </details>
+
+      <div class="code-shell">
+        <div class="code-bar">
+          <span id="filename" class="filename">q01.cpp</span>
+          <span class="lang">C++11</span>
+        </div>
+        <pre id="code-pre" tabindex="0"><code id="code"></code></pre>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>62 problems · BFS / DFS · A* · CSP · GA · PSO · ACO</span>
+      <span>Compile: <code>g++ -std=c++11 q01.cpp -o q01</code></span>
+    </footer>
+  </main>
+
+  <script src="solutions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -58,6 +58,17 @@ int pickWeighted(vector<double>& w) {
     return w.size() - 1;
 }
 
+vector<string> V(string a = "", string b = "", string c = "", string d = "", string e = "", string f = "") {
+    vector<string> v;
+    if (a != "") v.push_back(a);
+    if (b != "") v.push_back(b);
+    if (c != "") v.push_back(c);
+    if (d != "") v.push_back(d);
+    if (e != "") v.push_back(e);
+    if (f != "") v.push_back(f);
+    return v;
+}
+
 void problem58() {
     banner(58, "Examination Timetable Optimisation - Ant Colony Optimisation");
     int n = 8, slots = 5;

@@ -198,6 +198,8 @@ void evPrint(vector<int>& perm) {
     cout << "  TOTAL ENERGY = " << tot << " kWh\n";
 }
 
+vector<int> toInts(vector<double>& g) { vector<int> a(g.size()); for (size_t i = 0; i < g.size(); i++) a[i] = (int)g[i]; return a; }
+
 double fit26(vector<double>& g) { vector<int> p = toInts(g); return evCost(p); }
 void problem26() {
     banner(26, "Electric Vehicle Delivery Energy Minimisation - Genetic Algorithm");
